@@ -1,0 +1,1 @@
+{"name":"almarkay","private":true,"scripts":{"start":"node --env-file-if-exists=.env server.js"},"engines":{"node":">=22.9"},"dependencies":{"express":"^4.21.0","stripe":"^17.0.0"}}
