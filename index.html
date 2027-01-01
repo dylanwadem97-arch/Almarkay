@@ -43,29 +43,4 @@ $("total").textContent=t?"Total: "+usd(t):"Your cart is empty."}
 $("q").oninput=filter;
 function filter(){const s=$("q").value.trim().toLowerCase();let n=0;for(const a of $("shop").children){const ok=(dept==="All"||a.dataset.c===dept)&&(a.textContent+" "+a.dataset.c).toLowerCase().includes(s);a.style.display=ok?"":"none";if(ok)n++}$("none").hidden=n>0}
 draw();
-async function pay(btn){btn.disabled=true;try{const r=await fetch("/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cart)});if(!r.ok)throw 0;location.href=(await r.json()).url}catch{btn.disabled=false;btn.textContent="Checkout failed. Try again"}}
-</script><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2j8pCpVtMjKchtmuu64BnY?utm_source=generator&si=f391593945284af2" width=".05%" height=".250" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></body></html>
-</script><div id="player"></div>
-<button id="play">Play / Pause</button>
-<button id="skip">Skip</button>
-
-<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
-<script>
-const songs = [
-  "spotify:track:SONG_ID_1",
-  "spotify:track:SONG_ID_2",
-  "spotify:track:SONG_ID_3"
-];
-let i = 0;
-
-window.onSpotifyIframeApiReady = (api) => {
-  api.createController(document.getElementById("player"), { uri: songs[0] }, (player) => {
-    document.getElementById("play").onclick = () => player.togglePlay();
-    document.getElementById("skip").onclick = () => {
-      i = (i + 1) % songs.length;
-      player.loadUri(songs[i]);
-      player.play();
-    };
-  });
-};
-</script>
+async function pay(btn){btn.disabled=true;try{const r=await fetch("/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(cart)});if(!r.ok)throw 0;location.href=(await r.json()).url}catch{btn.disabled=false;btn.textContent="Checkout failed. Try again
